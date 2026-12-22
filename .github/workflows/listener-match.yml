@@ -1,0 +1,17 @@
+name: Listener filter test-branch
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [test-branch]
+permissions: {}
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "event=$E head_repo=$R head_branch=$B result=$C"
+        env:
+          E: ${{ github.event.workflow_run.event }}
+          R: ${{ github.event.workflow_run.head_repository.full_name }}
+          B: ${{ github.event.workflow_run.head_branch }}
+          C: ${{ github.event.workflow_run.conclusion }}
